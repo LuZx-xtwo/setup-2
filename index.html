@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="fi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Gaming Hub</title>
+<style>
+:root{--purple:#7656d6;--ink:#28243a;--muted:#777287}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;font-family:Inter,Arial,sans-serif;color:var(--ink);background:radial-gradient(circle at 10% 10%,#eee8ff 0,transparent 32%),radial-gradient(circle at 90% 85%,#e8e4ff 0,transparent 30%),#faf9ff;display:grid;place-items:center;padding:24px}
+main{width:min(100%,1000px);min-height:560px;background:#ffffffdf;border:1px solid #fff;border-radius:28px;box-shadow:0 20px 70px #6550a51c;padding:clamp(24px,5vw,52px)}
+header{display:flex;justify-content:space-between;align-items:center;margin-bottom:42px}.logo{font-weight:850;letter-spacing:.3px;font-size:19px}.logo span{color:var(--purple)}
+h1{font-size:clamp(30px,5vw,44px);margin:0 0 12px;letter-spacing:-1.3px}p.sub{color:var(--muted);margin:0 0 30px;line-height:1.55}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(165px,1fr));gap:14px}
+.tile{border:1px solid #e9e5f3;background:#fff;border-radius:18px;padding:23px 18px;text-align:left;cursor:pointer;transition:.18s;min-height:120px;color:var(--ink)}
+.tile:hover{transform:translateY(-3px);border-color:#b6a5f0;box-shadow:0 12px 25px #7656d61a}.emoji{font-size:29px;display:block;margin-bottom:13px}.tile strong{font-size:16px}.tile small{display:block;color:var(--muted);margin-top:6px}
+.toolbar{display:flex;gap:10px;flex-wrap:wrap;margin:24px 0}.pill{border:1px solid #e7e2f1;background:white;border-radius:999px;padding:10px 15px;color:#51496a;cursor:pointer}.pill.active{background:#7656d6;color:white;border-color:#7656d6}.pill:focus-visible,.tile:focus-visible,.back:focus-visible,.buy:focus-visible,.footer button:focus-visible{outline:3px solid #b6a5f0;outline-offset:3px}.grid>div.tile{cursor:default}
+.budget-control{margin:20px 0;padding:20px;background:#f5f2ff;border-radius:16px}.budget-control>label{display:block}.budget-readout{display:flex;justify-content:space-between;align-items:center;margin:14px 0 8px;color:var(--muted);font-size:14px}.budget-readout output{font-size:24px;font-weight:800;color:var(--purple)}.budget-control input[type=range]{display:block;width:100%;accent-color:var(--purple);cursor:pointer}.budget-control input[type=range]:focus-visible{outline:3px solid #b6a5f0;outline-offset:3px}.budget-hint{margin:12px 0 0;color:var(--muted);font-size:13px;line-height:1.5}.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:15px}.card{border:1px solid #ebe7f3;border-radius:18px;padding:20px;background:#fff;display:flex;flex-direction:column;min-height:220px}.card .emoji{font-size:35px}.card h3{margin:0 0 8px;font-size:18px}.card p{font-size:14px;line-height:1.5;color:var(--muted);margin:0 0 18px}.buy{margin-top:auto;display:inline-block;text-align:center;text-decoration:none;background:#7656d6;color:white;padding:11px 14px;border-radius:12px;font-weight:700}.buy:hover{background:#6040c1}.back{border:0;background:transparent;color:var(--purple);font-weight:700;cursor:pointer;padding:8px 0;margin-bottom:22px;font-size:14px}.note{margin-top:22px;padding:14px 16px;background:#f5f2ff;border-radius:13px;color:#625a78;font-size:13px;line-height:1.5}.footer{display:flex;justify-content:flex-end;gap:12px;margin-top:32px}.footer button{background:transparent;border:0;color:#706b7d;cursor:pointer;padding:8px}
+@media(max-width:520px){body{padding:12px}main{padding:23px;min-height:90vh}header{margin-bottom:30px}.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+</head>
+<body>
+<main>
+<header><div class="logo">GAMING<span>HUB</span></div><div style="color:#8a8498;font-size:13px">Find your setup</div></header>
+<section id="home">
+<h1>What are you playing on?</h1><p class="sub">Choose your platform or browse gaming accessories.</p>
+<div class="grid">
+<button class="tile" data-page="pc"><span class="emoji">🖥️</span><strong>PC</strong><small>Gaming computers</small></button>
+<button class="tile" data-page="playstation"><span class="emoji">🎮</span><strong>PlayStation</strong><small>Console models</small></button>
+<button class="tile" data-page="xbox"><span class="emoji">🟩</span><strong>Xbox</strong><small>Console models</small></button>
+<button class="tile" data-page="nintendo"><span class="emoji">🔴</span><strong>Nintendo Switch</strong><small>Gaming consoles</small></button>
+<button class="tile" data-page="controllers"><span class="emoji">🕹️</span><strong>Controllers</strong><small>Different controllers for different platforms</small></button>
+<button class="tile" data-page="more"><span class="emoji">＋</span><strong>More</strong><small>Other gaming devices</small></button>
+</div>
+<div class="footer"><button onclick="document.getElementById('status').textContent='You are browsing as a guest.'">Look as a guest</button><button onclick="document.getElementById('status').textContent='You can explore the page without signing in.'">Skip →</button></div><div id="status" style="text-align:right;color:#8a8498;font-size:12px"></div>
+</section>
+<section id="detail" hidden></section>
+</main>
+<script>
+const home=document.getElementById('home'),detail=document.getElementById('detail');
+function show(title,sub,content,note=''){
+ home.hidden=true;detail.hidden=false;
+ detail.innerHTML=`<button class="back" onclick="goHome()">← Back</button><h1>${title}</h1><p class="sub">${sub}</p>${content}${note?`<div class="note">${note}</div>`:''}`;
+}
+function goHome(){detail.hidden=true;home.hidden=false}
+const card=(emoji,title,desc,url,label='Visit official store')=>`<article class="card" role="link" tabindex="0" style="cursor:pointer" onclick="window.open('${url}','_blank','noopener,noreferrer')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();window.open('${url}','_blank','noopener,noreferrer')}"><span class="emoji">${emoji}</span><h3>${title}</h3><p>${desc}</p><a class="buy" href="${url}" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()">${label} ↗</a></article>`;
+function controllers(){
+ const c=`<div class="toolbar"><button class="pill active" onclick="filterControllers('all',this)">All controllers</button><button class="pill" onclick="filterControllers('xbox',this)">Xbox</button><button class="pill" onclick="filterControllers('playstation',this)">PlayStation</button><button class="pill" onclick="filterControllers('nintendo',this)">Nintendo</button><button class="pill" onclick="filterControllers('pc',this)">PC</button></div><div class="cards" id="controllerCards">
+ <div data-kind="xbox">${card('🎮','Xbox Wireless Controller','Xbox Series X|S, Xbox One and compatible Windows PCs.','https://www.xbox.com/fi-FI/accessories')}</div>
+ <div data-kind="xbox">${card('🎮','Xbox Elite Wireless Controller Series 2','Advanced Xbox controller with adjustable controls.','https://www.xbox.com/fi-FI/accessories')}</div>
+ <div data-kind="xbox">${card('🎮','Xbox Adaptive Controller','Designed to make gaming more accessible.','https://www.xbox.com/fi-FI/accessories')}</div>
+ <div data-kind="playstation">${card('🎮','DualSense Wireless Controller','Official controller for PlayStation 5.','https://www.playstation.com/fi-fi/accessories/')}</div>
+ <div data-kind="playstation">${card('🎮','DualSense Edge','Customisable high-performance PS5 controller.','https://www.playstation.com/fi-fi/accessories/')}</div>
+ <div data-kind="nintendo">${card('🕹️','Joy-Con controllers','Detachable controllers for Nintendo Switch.','https://www.nintendo.com/us/store/hardware/accessories/')}</div>
+ <div data-kind="nintendo">${card('🎮','Nintendo Switch Pro Controller','Traditional-style controller for Nintendo Switch.','https://www.nintendo.com/us/store/hardware/accessories/')}</div>
+ <div data-kind="pc">${card('🎮','Xbox Wireless Controller for PC','Works with compatible Windows PCs and Xbox consoles.','https://www.xbox.com/fi-FI/accessories')}</div>
+ </div>`;
+ show('Controllers','Click anywhere on a controller card to open the official manufacturer page where you can view buying options.',c,'To keep shopping safe, each button opens the official manufacturer website. Xbox controllers open Xbox/Microsoft, PlayStation controllers open PlayStation, and Nintendo controllers open Nintendo. Microsoft does not sell official PlayStation or Nintendo controllers.');
+}
+window.xboxConsoles=()=>show('Xbox consoles','Click anywhere on a console card to open its official Xbox page.',`<div class="cards">${card('🟩','Xbox Series S 512GB','All-digital Xbox Series console.','https://www.xbox.com/fi-FI/consoles/xbox-series-s/','Official Xbox page')}${card('🟩','Xbox Series S 1TB','All-digital console with more storage.','https://www.xbox.com/fi-FI/consoles/xbox-series-s/','Official Xbox page')}${card('🟩','Xbox Series X Digital','Digital Xbox Series X edition.','https://www.xbox.com/fi-FI/consoles/xbox-series-x/','Official Xbox page')}${card('🟩','Xbox Series X','Xbox Series X with disc drive.','https://www.xbox.com/fi-FI/consoles/xbox-series-x/','Official Xbox page')}${card('🟩','Xbox Series X 2TB Galaxy Black','Special edition with expanded storage.','https://www.xbox.com/fi-FI/consoles/xbox-series-x/','Official Xbox page')}</div>`);
+window.xboxMoreStuff=()=>show('Xbox more stuff','Browse extra Xbox gear. Click a card to open the official Xbox accessories page.',`<div class="cards">${card('🎧','Xbox headsets','Headsets and audio accessories for your gaming setup.','https://www.xbox.com/fi-FI/accessories','Official Xbox accessories')}${card('💾','Storage expansion','Explore storage options and compatible expansion accessories.','https://www.xbox.com/fi-FI/accessories','Official Xbox accessories')}${card('🔋','Charging and batteries','Charging accessories and power options for controllers.','https://www.xbox.com/fi-FI/accessories','Official Xbox accessories')}${card('🎒','Other Xbox accessories','Browse more official Xbox accessories.','https://www.xbox.com/fi-FI/accessories','Official Xbox accessories')}</div>`);
+window.xboxStorageOptions=()=>show('Extra storage','Pick a storage size. Each option opens the official Xbox page for the Seagate Storage Expansion Card. The Xbox page lets you select the capacity and see retailer options.',`<div class="cards">${card('💾','1 TB','Adds one terabyte of storage for compatible Xbox Series X|S consoles.','https://www.xbox.com/en-US/accessories/hard-drives/seagate-expansion-card','View 1 TB option')}${card('💾','2 TB','Adds two terabytes of storage for compatible Xbox Series X|S consoles.','https://www.xbox.com/en-US/accessories/hard-drives/seagate-expansion-card','View 2 TB option')}${card('💾','4 TB','Adds four terabytes of storage for compatible Xbox Series X|S consoles.','https://www.xbox.com/en-US/accessories/hard-drives/seagate-expansion-card','View 4 TB option')}</div><div class="note">Compatibility: the official Xbox page lists the Seagate Storage Expansion Card for Xbox Series X|S. Prices and retailer availability can vary. The capacity is selected on the official Xbox page.</div>`);
+window.xboxUpgrades=()=>show('Xbox upgrades','Choose an upgrade. Storage opens capacity options automatically.',`<div class="cards"><article class="card" role="button" tabindex="0" style="cursor:pointer" onclick="xboxStorageOptions()" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();xboxStorageOptions()}"><span class="emoji">💾</span><h3>Extra storage</h3><p>Choose how much extra space you want: 1TB, 2TB or 4TB.</p><span class="buy">Choose storage ↗</span></article>${card('🎧','Audio upgrade','Explore Xbox headsets and audio accessories.','https://www.xbox.com/fi-FI/accessories','Explore Xbox upgrades')}${card('🎮','Controller upgrade','Explore Xbox controllers with different features and designs.','https://www.xbox.com/fi-FI/accessories','Explore Xbox upgrades')}${card('🔋','Power and charging','Browse charging accessories and batteries.','https://www.xbox.com/fi-FI/accessories','Explore Xbox upgrades')}</div>`);
+window.xboxControllers=()=>show('Xbox controllers','Click anywhere on an Xbox controller card to open the official Xbox accessories page.',`<div class="cards">${card('🎮','Xbox Wireless Controller','Wireless controller for Xbox Series X|S, Xbox One and compatible Windows PCs.','https://www.xbox.com/fi-FI/accessories','Official Xbox page')}${card('🎮','Xbox Elite Wireless Controller Series 2','Customisable Xbox controller with advanced features.','https://www.xbox.com/fi-FI/accessories','Official Xbox page')}${card('🎮','Xbox Adaptive Controller','Controller designed to make gaming more accessible.','https://www.xbox.com/fi-FI/accessories','Official Xbox page')}</div>`);
+window.filterControllers=(kind,btn)=>{document.querySelectorAll('.toolbar .pill').forEach(x=>x.classList.remove('active'));btn.classList.add('active');document.querySelectorAll('#controllerCards [data-kind]').forEach(x=>x.hidden=kind!=='all'&&x.dataset.kind!==kind)};
+function nintendoView(title,sub,content,note=''){
+ show(title,sub,content,note);
+ const back=detail.querySelector('.back');
+ if(back)back.onclick=()=>nintendoHub();
+}
+function nintendoHub(){
+ show('Nintendo','Choose what you want to explore. Each option stays focused on Nintendo games and equipment.',`<div class="grid"><button class="tile" onclick="nintendoConsoles()"><span class="emoji">🎮</span><strong>Consoles</strong><small>Switch 2 and other Switch models</small></button><button class="tile" onclick="nintendoGames()"><span class="emoji">🕹️</span><strong>Games</strong><small>Pick games by the way you like to play</small></button><button class="tile" onclick="nintendoControllers()"><span class="emoji">🎮</span><strong>Controllers</strong><small>Joy-Con and Pro controllers</small></button><button class="tile" onclick="nintendoAccessories()"><span class="emoji">🎒</span><strong>Accessories</strong><small>Storage, cases and extras</small></button><button class="tile" onclick="nintendoOnline()"><span class="emoji">🌐</span><strong>Online play</strong><small>Online membership and account info</small></button></div>`);
+}
+function nintendoConsoles(){
+ nintendoView('Nintendo consoles','Choose a console to see its product page or compare the other Switch models.',`<div class="cards">${card('🎮','Nintendo Switch 2','The newest Switch console with 256GB storage and Joy-Con 2 controllers. Example price about €549; check the current price and stock on the product page.','https://www.proshop.fi/Pelikonsolit/Nintendo-Switch-2/3346797','Buy Nintendo Switch 2')}${card('🎮','Compare Switch, OLED and Lite models','See the Nintendo consoles currently listed by the Finnish shop and compare which model fits you.','https://www.proshop.fi/Pelikonsolit/Nintendo','Compare Switch models')}</div>`,'Switch 2 games work with Switch 2. Most original Switch games also work, but check a game’s compatibility before buying.');
+}
+function nintendoGames(){
+ nintendoView('What kind of Nintendo games do you like?','Pick the kind of play you want. I’ll show options related to that.',`<div class="grid"><button class="tile" onclick="nintendoGameResults('friends')"><span class="emoji">👫</span><strong>Play with friends</strong><small>Party games for playing together</small></button><button class="tile" onclick="nintendoGameResults('racing')"><span class="emoji">🏁</span><strong>Racing</strong><small>Driving and racing games</small></button><button class="tile" onclick="nintendoGameResults('adventure')"><span class="emoji">🗺️</span><strong>Adventure</strong><small>Explore and go on a story journey</small></button><button class="tile" onclick="nintendoGameResults('all')"><span class="emoji">🎲</span><strong>Show a few games</strong><small>Browse a mix of Nintendo Switch 2 games</small></button></div>`);
+}
+function nintendoGameResults(style){
+ const marioKart=card('🏁','Mario Kart World','Racing game for Nintendo Switch 2. PEGI 3.','https://www.proshop.fi/Pelit/Mario-Kart-World-Nintendo-Switch-2-12-Kilpa-ajo/3359987','Buy Mario Kart World');
+ const marioParty=card('🎉','Super Mario Party Jamboree + Jamboree TV','Party game for playing together, with local multiplayer for up to four players.','https://www.proshop.fi/Pelit/Super-Mario-Party-Jamboree-Jamboree-TV-Nintendo-Switch-2-Party/3360073','Buy Mario Party');
+ const donkeyKong=card('🦍','Donkey Kong Bananza','Adventure platform game for Nintendo Switch 2. PEGI 7.','https://www.proshop.fi/Pelit/Donkey-Kong-Bananza-Nintendo-Switch-2-Toiminta/3360008','Buy Donkey Kong Bananza');
+ const allGames=card('📚','Browse Nintendo Switch 2 games','See more Nintendo Switch 2 games on Nintendo’s official games page.','https://www.nintendo.com/en-gb/Hardware/Nintendo-Switch-2/Nintendo-Switch-2-games/Nintendo-Switch-2-Games-2785634.html','Browse official game list');
+ const picks=style==='friends'?[marioParty,marioKart]:style==='racing'?[marioKart]:style==='adventure'?[donkeyKong,allGames]:[marioKart,marioParty,donkeyKong,allGames];
+ const titles={friends:'Games to play with friends',racing:'Nintendo racing games',adventure:'Nintendo adventure games',all:'A few Nintendo game ideas'};
+ nintendoView(titles[style]||titles.all,'These suggestions match the play style you picked. Check the game age rating and console compatibility before buying.',`<div class="cards">${picks.join('')}</div>`);
+}
+function nintendoControllers(){
+ nintendoView('Nintendo controllers','Choose extra Joy-Con for playing together, or a Pro Controller for a traditional grip.',`<div class="cards">${card('🕹️','Joy-Con 2 pair','A left-and-right controller pair for Nintendo Switch 2. About €109 when checked; see the live price and stock.','https://www.proshop.fi/Pelit-lisaevarusteet/Nintendo-Sandwich-maker-Joy-Con-2-Pair-Blue-Light-Yellow/3360058','Buy Joy-Con 2')}${card('🎮','Nintendo Switch 2 Pro Controller','A full-size wireless controller for Nintendo Switch 2. About €89 when checked; see the live price and stock.','https://www.proshop.fi/Pelit-lisaevarusteet/Nintendo-Switch-2-Pro-Wireless-Controller-Nintendo-Switch-2/3359997','Buy Pro Controller')}</div>`,'If you already have Nintendo Switch controllers, check Nintendo’s compatibility list before getting replacements.');
+}
+function nintendoAccessories(){
+ nintendoView('Nintendo accessories','Choose an accessory that helps with storage or carrying your console.',`<div class="cards">${card('💾','Samsung microSD Express · 256GB','Extra game storage for Nintendo Switch 2. Switch 2 uses microSD Express cards. About €65 when checked.','https://www.proshop.fi/Muistikortti/Samsung-microSD-Express-256GB/3361968','Buy memory card')}${card('🎒','Nintendo Switch 2 Carrying Case','A protective case for taking the console with you. About €35 when checked.','https://www.proshop.fi/Pelit-lisaevarusteet/Nintendo-Switch-2-Carrying-Case-Kansi-Nintendo-Switch-2/3360012','Buy carrying case')}${card('🔎','More official Switch 2 accessories','See Nintendo’s official accessory information and check compatibility with your console.','https://www.nintendo.com/en-gb/Hardware/Nintendo-Switch-2/Nintendo-Switch-2-accessories/Nintendo-Switch-2-Accessories-2785629.html','Browse Nintendo accessories')}</div>`);
+}
+function nintendoOnline(){
+ nintendoView('Nintendo online play','Read what Nintendo Switch Online includes and how Nintendo account and console settings work.',`<div class="cards">${card('🌐','Nintendo Switch Online','Nintendo’s official overview of online play, classic games and membership options.','https://www.nintendo.com/en-gb/Nintendo-Switch-Online/Nintendo-Switch-Online-Overview-1183143.html','See membership info')}${card('⚙️','Parental controls and GameChat','Nintendo’s guide to play time, game age limits and communication settings.','https://www.nintendo.com/en-gb/Support/Parental-Controls/Parental-Controls-for-Nintendo-Switch-2-and-Nintendo-Switch-Overview-FAQ-1494768.html','See Nintendo guide')}</div>`,'For players under 16, a parent or guardian needs to link the Nintendo Switch Parental Controls app and set the GameChat controls.');
+}
+let selectedPcType='';
+let selectedPcPurpose='unsure';
+const pcTypeLabels={desktop:'Desktop PC',laptop:'Laptop',build:'Build my own',mini:'Mini PC',unsure:'Not sure yet'};
+const pcPurposeLabels={gaming:'Gaming',school:'School and homework',remote:'Remote work',creative:'Streaming and creative work',everyday:'Everyday use',unsure:'I’m not sure yet'};
+const pcCatalog={
+ desktop:{emoji:'🖥️',title:'Desktop PCs',desc:'Compare desktop computers and gaming PCs.',url:'https://hintaopas.fi/c/poytatietokoneet?101874=116351&11288=8',cta:'Compare desktop PCs'},
+ gamingDesktop:{emoji:'🎮',title:'Gaming desktops',desc:'Browse desktop PCs suited to gaming.',url:'https://hintaopas.fi/c/poytatietokoneet?101874=116351&11288=8',cta:'Compare gaming PCs'},
+ laptop:{emoji:'💻',title:'All laptops',desc:'Compare laptops for different needs and budgets.',url:'https://hintaopas.fi/c/kannettavat-tietokoneet',cta:'Compare laptops'},
+ gamingLaptop:{emoji:'💻',title:'Gaming laptops',desc:'Browse laptops filtered to gaming models.',url:'https://hintaopas.fi/c/kannettavat-tietokoneet?106039=106043&1507=1515',cta:'Compare gaming laptops'},
+ gpu:{emoji:'🎮',title:'Graphics cards',desc:'Compare graphics cards for a PC build or upgrade.',url:'https://hintaopas.fi/c/naytonohjaimet',cta:'Compare graphics cards'},
+ miniEntry:{emoji:'📦',title:'GMKtec G3S Mini PC · 16GB / 512GB',desc:'A compact option for school, browsing and everyday use. Intel N95, 16GB memory, 512GB SSD and Windows 11 Pro.',url:'https://www.proshop.fi/Poeytaetietokoneet-Mini-PC-Barebone/GMKtec-G3S-Intel-N95-16GB-512GB-Windows-11-Pro/3444065',cta:'Buy this Mini PC',price:393},
+ miniMid:{emoji:'📦',title:'Peladn WO4 Mini PC · Ryzen 5 / 16GB / 512GB',desc:'A stronger all-round mini PC for work, streaming and light gaming. Windows 11 Pro included.',url:'https://www.proshop.fi/Poeytaetietokoneet-Mini-PC-Barebone/Peladn-WO4-5600H-AMD-Ryzen-5-5600H-16GB-512GB-Windows-11-Pro/3476073',cta:'Buy this Mini PC',price:488},
+ miniOffice:{emoji:'📦',title:'GMKtec G10 Mini PC · Ryzen 5 / 16GB / 1TB',desc:'A compact everyday and school PC with Ryzen 5 3500U, 16GB memory, 1TB SSD and Windows 11 Pro. Integrated Radeon Vega 8 graphics.',url:'https://www.proshop.fi/Poeytaetietokoneet-Mini-PC-Barebone/GMKtec-G10-AMD-Ryzen-5-3500U-16GB-1TB-Windows-11-Pro/3443714',cta:'Buy this Mini PC',price:572},
+ miniPerformance:{emoji:'🚀',title:'Minisforum UM760 Slim · Ryzen 5 / 16GB / 1TB',desc:'A faster Mini PC for multitasking and creative work, with Ryzen 5 7640HS, Radeon 760M graphics, 16GB memory, 1TB SSD and Windows 11 Pro.',url:'https://www.proshop.fi/Poeytaetietokoneet-Mini-PC-Barebone/Minisforum-UM760-Slim-Ryzen-5-16GB-1TB-Windows-11-Pro/3422724',cta:'Buy this Mini PC',price:799},
+ miniStrong:{emoji:'🚀',title:'Minisforum UM790 Pro · Ryzen 9 / 32GB / 1TB',desc:'A higher-performance mini PC for multitasking and light gaming. Uses integrated Radeon 780M graphics.',url:'https://www.proshop.fi/Poeytaetietokoneet-Mini-PC-Barebone/Minisforum-UM790-Pro-Ryzen-9-32GB-1TB-Windows-11-Pro/3402557',cta:'Buy this Mini PC',price:1099},
+ cpu:{emoji:'🧠',title:'Processors (CPU)',desc:'Browse processors and compare compatible models.',url:'https://hintaopas.fi/c/prosessorit-cpu',cta:'Compare CPUs'},
+ motherboard:{emoji:'🧩',title:'Motherboards',desc:'Compare motherboards; check CPU and memory compatibility.',url:'https://hintaopas.fi/c/emolevyt',cta:'Compare motherboards'},
+ ram:{emoji:'🧠',title:'RAM memory',desc:'Browse computer memory options.',url:'https://hintaopas.fi/category.php?k=328&t=31432',cta:'Compare RAM'},
+ ssd:{emoji:'💾',title:'Internal SSDs',desc:'Compare internal SSD storage for a PC.',url:'https://hintaopas.fi/c/sisainen-ssd-muisti',cta:'Compare SSDs'},
+ storage:{emoji:'🗄️',title:'External storage',desc:'Browse drives and SSDs for backups and extra space.',url:'https://hintaopas.fi/c/ulkoiset-kovalevyt-ssd',cta:'Compare storage'},
+ monitor:{emoji:'🖥️',title:'Gaming monitors',desc:'Compare monitors suited to gaming and work.',url:'https://hintaopas.fi/c/naytot?106039=106051&b_1949=0',cta:'Compare monitors'},
+ keyboard:{emoji:'⌨️',title:'Keyboards',desc:'Browse keyboards, including gaming models.',url:'https://hintaopas.fi/c/nappaimistot',cta:'Compare keyboards'},
+ mouse:{emoji:'🖱️',title:'Mice',desc:'Compare wired and wireless PC mice.',url:'https://hintaopas.fi/c/hiiret-osoittimet',cta:'Compare mice'},
+ headset:{emoji:'🎧',title:'Headsets and headphones',desc:'Browse audio options for a PC setup.',url:'https://hintaopas.fi/c/kuulokkeet',cta:'Compare headphones'},
+ case:{emoji:'🧱',title:'PC cases',desc:'Compare cases for custom PC builds.',url:'https://hintaopas.fi/c/tietokonekotelot',cta:'Compare cases'},
+ power:{emoji:'🔌',title:'Power supplies',desc:'Browse power supplies for PC builds and upgrades.',url:'https://hintaopas.fi/c/virtalahteet',cta:'Compare power supplies'},
+ cooling:{emoji:'❄️',title:'PC cooling',desc:'Compare CPU coolers and other cooling parts.',url:'https://hintaopas.fi/category.php?k=368',cta:'Compare cooling'},
+ webcam:{emoji:'📷',title:'Webcams',desc:'Browse cameras for calls and streaming.',url:'https://hintaopas.fi/c/web-kamerat',cta:'Compare webcams'}
+};
+function showPcTypePicker(){
+ const options=[['desktop','🖥️','Desktop PC','A ready-to-use tower computer'],['laptop','💻','Laptop','Portable and easy to take with you'],['build','🧩','Build my own','Choose the parts for a custom PC'],['mini','📦','Mini PC','A smaller computer for a desk'],['unsure','❔','Not sure yet','Help me compare the main options']];
+ const content=`<div class="grid">${options.map(([id,emoji,title,desc])=>`<button type="button" class="tile" data-pc-type="${id}"><span class="emoji">${emoji}</span><strong>${title}</strong><small>${desc}</small></button>`).join('')}</div>`;
+ show('What kind of PC are you looking for?','Choose a PC type to continue.',content);
+}
+function showPcPurpose(type){
+ const options=[['gaming','🎮','Gaming','Games, frame rate and graphics'],['school','📚','School and homework','Documents, classes and everyday tasks'],['remote','🏠','Remote work','Video calls, multitasking and comfort'],['creative','🎨','Streaming and creative work','Editing, streaming, design or making videos'],['everyday','🌐','Everyday use','Browsing, videos and general use'],['unsure','❔','Not sure yet','Show me a few general options']];
+ const content=`<div class="grid">${options.map(([id,emoji,title,desc])=>`<button type="button" class="tile" data-pc-purpose="${id}"><span class="emoji">${emoji}</span><strong>${title}</strong><small>${desc}</small></button>`).join('')}</div>`;
+ show(`What will you use your ${pcTypeLabels[type]} for?`,'Pick the main thing you want it to do.',content);
+}
+function pcBudgetSelector(type,purpose){
+ const isBuild=type==='build';
+ const isMini=type==='mini';
+ const start=10000;
+ const status=isBuild?'Example parts budget. The amount is split across common PC components.':isMini?'Choose a maximum price to show Mini PCs within your budget.':'Choose a maximum price to guide your search. Comparison sites show current listings and prices.';
+ return `<div class="budget-control"><label for="pcBudgetSlider"><strong>Maximum PC budget</strong></label><div class="budget-readout"><span>€0</span><output id="pcBudgetOutput" for="pcBudgetSlider">€10,000</output><span>€20,000</span></div><input id="pcBudgetSlider" type="range" min="0" max="20000" step="100" value="${start}" aria-valuetext="€10,000 maximum budget"><p id="pcBudgetTier" class="budget-hint">${isBuild?'Example parts plan for a €10,000 build.':isMini?'Mini PC options up to €10,000.':'Search up to €10,000; use the price filter on the comparison page for exact results.'}</p><p id="pcBudgetStatus" class="budget-hint" role="status" aria-live="polite">${status}</p></div>`;
+}
+function gpuRecommendation(budget){
+ const tiers=[
+  {min:325,name:'PNY GeForce RTX 5050 Dual Fan 8GB',url:'https://www.proshop.fi/Naeytoenohjaimet/PNY-GeForce-RTX-5050-Dual-Fan-8GB-GDDR6-RAM-Naeytoenohjaimet/3409565'},
+  {min:499,name:'ASUS GeForce RTX 5060 Dual OC 8GB',url:'https://www.proshop.fi/Naeytoenohjaimet/ASUS-GeForce-RTX-5060-DUAL-OC-8GB-GDDR7-RAM-Naeytoenohjaimet/3365407'},
+  {min:849,name:'ASUS GeForce RTX 5070 Prime OC 12GB',url:'https://www.proshop.fi/Naeytoenohjaimet/ASUS-GeForce-RTX-5070-Prime-OC-12GB-GDDR7-RAM-Naeytoenohjaimet/3331035'},
+  {min:1049,name:'PowerColor Radeon RX 9070 XT Reaper 16GB',url:'https://www.proshop.fi/Naeytoenohjaimet/PowerColor-Radeon-RX-9070-XT-Reaper-16GB-GDDR6-RAM-Naeytoenohjaimet/3331586'},
+  {min:1959,name:'ASUS GeForce RTX 5080 TUF OC 16GB',url:'https://www.proshop.fi/Naeytoenohjaimet/ASUS-GeForce-RTX-5080-TUF-OC-16GB-GDDR7-RAM-Naeytoenohjaimet/3326549'},
+  {min:4979,name:'ASUS GeForce RTX 5090 TUF OC 32GB',url:'https://www.proshop.fi/Naeytoenohjaimet/ASUS-GeForce-RTX-5090-TUF-OC-32GB-GDDR7-RAM-Naeytoenohjaimet/3331067'}
+ ];
+ let pick=null;for(const tier of tiers){if(budget>=tier.min)pick=tier;}
+ return pick;
+}
+function pcBuildParts(purpose){
+ const sharesByPurpose={gaming:[.40,.16,.08,.08,.08,.08,.06,.06],school:[.20,.12,.08,.10,.08,.08,.07,.27],remote:[.20,.15,.08,.08,.08,.08,.07,.26],creative:[.29,.20,.07,.09,.09,.07,.05,.14],everyday:[.18,.12,.08,.10,.08,.08,.07,.29],unsure:[.26,.17,.09,.09,.08,.08,.07,.16]};
+ const shares=sharesByPurpose[purpose]||sharesByPurpose.unsure;
+ const keys=['gpu','cpu','motherboard','ram','ssd','case','power','monitor'];
+ const examples={cpu:{name:'Intel Core i5-12400F',url:'https://www.proshop.fi/CPU/Intel-Core-i5-12400F-Alder-Lake-CPU-6-ydintae-25-GHz-Intel-LGA1700-Intel-Boxed-jaeaehdyttimen-kanssa/3024245'},motherboard:{name:'MSI B760 Gaming Plus WiFi DDR4',url:'https://www.proshop.fi/Emolevy/MSI-B760-GAMING-PLUS-WIFI-DDR4-Emolevy-Intel-B760-Intel-LGA1700-DDR4-RAM-ATX/3299321'},ram:{name:'Corsair Vengeance LPX 16GB DDR4-3200 (2×8GB)',url:'https://www.proshop.fi/RAM/Corsair-Vengeance-LPX-DDR4-3200-16GB-CL16-Dual-Channel-2-pcs-Intel-XMP-Musta/2792437'},ssd:{name:'Samsung 990 EVO Plus 1TB SSD',url:'https://www.proshop.fi/SSD/Samsung-990-EVO-Plus-SSD-1TB-M2-2280-PCIe-40/3303620'},case:{name:'Corsair 3000D Airflow',url:'https://www.proshop.fi/Kotelot/Corsair-3000D-AIRFLOW-TG-Black-Kotelot-Miditower-Musta/3185248'},power:{name:'Corsair RM650e 650W',url:'https://www.proshop.fi/Virtalaehde/Corsair-RMe-Series-RM650e-2025-Virtalaehde-650-Watt-120-mm-ATX-31-80-Plus-Kulta-sertifioitu/3324406'},monitor:{name:'Lenovo L24-45 24-inch 1080p 144Hz',url:'https://www.proshop.fi/Naeyttoe/24-Lenovo-L24-45-LED-monitor-Full-HD-1080p-24/3459657'}};
+ const amount=10000;
+ const money=new Intl.NumberFormat('en-FI',{style:'currency',currency:'EUR',maximumFractionDigits:0});
+ return `<div class="cards build-parts" id="buildParts">${keys.map((key,index)=>{const part=pcCatalog[key],share=shares[index],allocation=Math.round(amount*share/100)*100;if(key==='gpu'){const recommendation=gpuRecommendation(allocation);return `<article class="card" data-share="${share}" data-gpu-card><span class="emoji">${part.emoji}</span><h3>Graphics card</h3><p>Example allocation: <strong class="allocation">${money.format(allocation)}</strong></p><p class="gpu-recommendation">${recommendation?`Suggested match: <a class="gpu-name" href="${recommendation.url}" target="_blank" rel="noopener noreferrer">${recommendation.name} — buy here ↗</a>`:'No suggested card in this budget. Try a lower total price or consider a processor with built-in graphics.'}</p></article>`}const example=examples[key];return `<article class="card" data-share="${share}"><span class="emoji">${part.emoji}</span><h3>${part.title}</h3><p>Example allocation: <strong class="allocation">${money.format(allocation)}</strong></p><p class="part-example">Example model:</p><a class="buy part-model" href="${example.url}" target="_blank" rel="noopener noreferrer">${example.name} — buy here ↗</a></article>`}).join('')}</div><div class="note">The model links open the product page at Proshop. The example names help you see what to look for; prices and availability can change. Check that every part fits the budget and works with the others before buying.</div>`;
+}
+function showPcResults(type,purpose){
+ selectedPcPurpose=purpose;
+ const options={
+  desktop:{gaming:['gamingDesktop','monitor','keyboard','mouse','headset'],school:['desktop','monitor','keyboard','mouse','webcam'],remote:['desktop','monitor','webcam','headset','keyboard'],creative:['gamingDesktop','gpu','cpu','ssd','monitor'],everyday:['desktop','monitor','webcam'],unsure:['gamingDesktop','desktop','laptop']},
+  laptop:{gaming:['gamingLaptop','laptop','mouse','headset','monitor'],school:['laptop','keyboard','mouse','headset'],remote:['laptop','webcam','headset','monitor'],creative:['gamingLaptop','laptop','monitor','ssd','headset'],everyday:['laptop','webcam','headset'],unsure:['laptop','gamingLaptop','desktop']},
+  build:{gaming:['gpu','cpu','motherboard','ram','ssd','case','cooling','power','monitor','keyboard','mouse'],school:['cpu','motherboard','ram','ssd','case','power','monitor'],remote:['cpu','ram','ssd','webcam','headset','monitor'],creative:['gpu','cpu','ram','ssd','motherboard','case','power','webcam'],everyday:['cpu','motherboard','ram','ssd','case','power'],unsure:['gpu','cpu','motherboard','ram','ssd','case','power']},
+  mini:{gaming:['miniMid','miniPerformance','miniStrong'],school:['miniEntry','miniMid','miniOffice'],remote:['miniEntry','miniMid','miniOffice','miniPerformance','miniStrong'],creative:['miniMid','miniOffice','miniPerformance','miniStrong'],everyday:['miniEntry','miniMid','miniOffice'],unsure:['miniEntry','miniMid','miniOffice','miniPerformance','miniStrong']},
+  unsure:{gaming:['gamingDesktop','gamingLaptop','gpu'],school:['desktop','laptop','webcam'],remote:['laptop','webcam','headset'],creative:['gamingDesktop','gamingLaptop','gpu','ssd'],everyday:['desktop','laptop'],unsure:['desktop','laptop','gamingDesktop']}
+ };
+ const useNames=pcPurposeLabels[purpose]||pcPurposeLabels.unsure;
+ const typeName=pcTypeLabels[type]||pcTypeLabels.unsure;
+ const selected=(options[type]||options.unsure)[purpose]||options.unsure.unsure;
+ const catalogCards=selected.map(key=>{const part=pcCatalog[key];if(type==='mini')return `<article class="card" data-mini-price="${part.price}"><span class="emoji">${part.emoji}</span><h3>${part.title}</h3><p>${part.desc}</p><p>Example price: about €${part.price}. Prices and stock can change.</p><a class="buy" href="${part.url}" target="_blank" rel="noopener noreferrer">${part.cta} ↗</a></article>`;return card(part.emoji,part.title,part.desc,part.url,part.cta)}).join('');
+ const buildPlan=type==='build'?pcBuildParts(purpose):'';
+ const recommendation=type==='build'?`Example parts for ${useNames.toLowerCase()}. Adjust the slider and compare each part.`:type==='mini'?'Choose a Mini PC below; its buy button opens the product page directly.':'Options for ${useNames.toLowerCase()}. Compare prices and use the price filter on the linked shop site.';
+ const extraCards=type==='build'?'':`<div class="cards">${catalogCards}</div>`;
+ const miniNote=type==='mini'?'<div class="note">Mini PCs use built-in graphics. They suit everyday work and lighter games; for demanding games, choose a gaming PC with a separate graphics card.</div>':'';
+ show(`${typeName} for ${useNames}`,recommendation,`${pcBudgetSelector(type,purpose)}${buildPlan}${extraCards}${miniNote}`);
+}detail.addEventListener('click',event=>{
+ const typeButton=event.target.closest('button[data-pc-type]');
+ if(typeButton){selectedPcType=typeButton.dataset.pcType;showPcPurpose(selectedPcType);return}
+ const purposeButton=event.target.closest('[data-pc-purpose]');
+ if(purposeButton){showPcResults(selectedPcType,purposeButton.dataset.pcPurpose)}
+});detail.addEventListener('input',event=>{
+ const slider=event.target.closest('#pcBudgetSlider');
+ if(!slider)return;
+ const amount=Number(slider.value);
+ const money=new Intl.NumberFormat('en-FI',{style:'currency',currency:'EUR',maximumFractionDigits:0});
+ const formatted=money.format(amount);
+ document.getElementById('pcBudgetOutput').textContent=formatted;
+ slider.setAttribute('aria-valuetext',formatted+' maximum budget');
+ detail.querySelectorAll('#buildParts [data-share]').forEach(part=>{
+  const share=Number(part.dataset.share);
+  const allocation=Math.round(amount*share/100)*100;
+  part.querySelector('.allocation').textContent=money.format(allocation);
+  if(part.hasAttribute('data-gpu-card')){
+   const recommendation=gpuRecommendation(allocation);
+   const summary=part.querySelector('.gpu-recommendation');
+   if(recommendation){summary.innerHTML='Suggested match: <a class="gpu-name" href="'+recommendation.url+'" target="_blank" rel="noopener noreferrer">'+recommendation.name+' — buy here ↗</a>';}
+   else{summary.textContent='No suggested card in this budget. Try a lower total price or consider a processor with built-in graphics.';}
+  }
+ });
+ const type=selectedPcType;
+ const status=document.getElementById('pcBudgetStatus');
+ const tier=document.getElementById('pcBudgetTier');
+ if(type==='build'){
+  status.textContent=amount===0?'Set a budget above €0 to see an example parts allocation.':'Example parts budget for '+formatted+'. Choose a part to compare current options.';
+  tier.textContent=amount===0?'No budget selected yet.':`Example ${selectedPcPurpose} parts plan for ${formatted}.`;
+ }else if(type==='mini'){
+  const miniCards=detail.querySelectorAll('[data-mini-price]');
+  let visible=0;
+  miniCards.forEach(part=>{const showCard=Number(part.dataset.miniPrice)<=amount;part.hidden=!showCard;part.style.display=showCard?'':'none';if(showCard)visible++;});
+  tier.textContent=amount===0?'No maximum selected.':`Mini PCs up to ${formatted}`;
+  status.textContent=amount===0?'Set a budget above €0 to see Mini PCs within it.':visible?`${visible} Mini PC option${visible===1?'':'s'} shown up to ${formatted}. Prices can change.`:'No listed Mini PC fits this maximum yet. Raise the budget to see options.';
+ }else{
+  const band=amount===0?'No maximum set':amount<=1000?'Budget range':amount<=2000?'Mainstream range':amount<=5000?'High-performance range':'Enthusiast range';
+  tier.textContent=band+' · maximum '+formatted;
+  status.textContent=amount===0?'Choose a maximum budget, then compare options on the linked site.':'Use the price filter on a linked comparison page to match your maximum of '+formatted+'. Prices and results can change.';
+ }
+});document.querySelectorAll('[data-page]').forEach(b=>b.addEventListener('click',()=>{
+ const p=b.dataset.page;
+ if(p==='controllers'){controllers();return}
+ if(p==='more'){show('More platforms','Explore other ways to play.',`<div class="grid"><div class="tile">📱<strong>Mobile</strong></div><div class="tile">🥽<strong>VR</strong></div><div class="tile">📟<strong>Tablet</strong></div><div class="tile">☁️<strong>Cloud Gaming</strong></div><div class="tile">🎮<strong>Handheld PC</strong></div></div>`);return}
+ if(p==='xbox'){show('Xbox','Choose what you want to browse.',`<div class="grid"><button class="tile" onclick="xboxConsoles()"><span class="emoji">🟩</span><strong>Consoles</strong><small>Xbox Series consoles</small></button><button class="tile" onclick="xboxControllers()"><span class="emoji">🎮</span><strong>Controllers</strong><small>Xbox controllers and accessories</small></button><button class="tile" onclick="xboxMoreStuff()"><span class="emoji">🎧</span><strong>More stuff</strong><small>Headsets, storage and accessories</small></button><button class="tile" onclick="xboxUpgrades()"><span class="emoji">⬆️</span><strong>Upgrades</strong><small>Expand and improve your setup</small></button></div>`);return}
+ if(p==='pc'){showPcTypePicker();return}
+ if(p==='nintendo'){nintendoHub();return}
+ const name='PlayStation';
+ show(name,'Explore official console information.',`<div class="cards">${card('🎮',name+' consoles','See models and details on the official website.',p==='playstation'?'https://www.playstation.com/fi-fi/':'https://www.nintendo.com/')}</div>`);
+}));
+</script>
+</body></html>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
