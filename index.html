@@ -5,22 +5,65 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Gaming Hub</title>
 <style>
-:root{--purple:#7656d6;--ink:#28243a;--muted:#777287}
-*{box-sizing:border-box}body{margin:0;min-height:100vh;font-family:Inter,Arial,sans-serif;color:var(--ink);background:radial-gradient(circle at 10% 10%,#eee8ff 0,transparent 32%),radial-gradient(circle at 90% 85%,#e8e4ff 0,transparent 30%),#faf9ff;display:grid;place-items:center;padding:24px}
-main{width:min(100%,1000px);min-height:560px;background:#ffffffdf;border:1px solid #fff;border-radius:28px;box-shadow:0 20px 70px #6550a51c;padding:clamp(24px,5vw,52px)}
-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:42px}.logo{font-weight:850;letter-spacing:.3px;font-size:19px}.logo span{color:var(--purple)}
+:root{--purple:#a98bff;--ink:#f3f1fa;--muted:#a7a2b8;color-scheme:dark}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;font-family:Inter,Arial,sans-serif;color:var(--ink);background:#000;display:grid;place-items:center;padding:24px}
+main{width:min(100%,1000px);min-height:560px;position:relative;z-index:1;background:#1e19308c;border:1px solid #2e2945;border-radius:28px;box-shadow:0 20px 70px #7656d626;padding:clamp(24px,5vw,52px)}
+header{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;margin-bottom:42px}.logo{font-weight:850;letter-spacing:.3px;font-size:19px}.logo span{color:var(--purple)}
 h1{font-size:clamp(30px,5vw,44px);margin:0 0 12px;letter-spacing:-1.3px}p.sub{color:var(--muted);margin:0 0 30px;line-height:1.55}
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(165px,1fr));gap:14px}
-.tile{border:1px solid #e9e5f3;background:#fff;border-radius:18px;padding:23px 18px;text-align:left;cursor:pointer;transition:.18s;min-height:120px;color:var(--ink)}
-.tile:hover{transform:translateY(-3px);border-color:#b6a5f0;box-shadow:0 12px 25px #7656d61a}.emoji{font-size:29px;display:block;margin-bottom:13px}.tile strong{font-size:16px}.tile small{display:block;color:var(--muted);margin-top:6px}
-.toolbar{display:flex;gap:10px;flex-wrap:wrap;margin:24px 0}.pill{border:1px solid #e7e2f1;background:white;border-radius:999px;padding:10px 15px;color:#51496a;cursor:pointer}.pill.active{background:#7656d6;color:white;border-color:#7656d6}.pill:focus-visible,.tile:focus-visible,.back:focus-visible,.buy:focus-visible,.footer button:focus-visible{outline:3px solid #b6a5f0;outline-offset:3px}.grid>div.tile{cursor:default}
-.budget-control{margin:20px 0;padding:20px;background:#f5f2ff;border-radius:16px}.budget-control>label{display:block}.budget-readout{display:flex;justify-content:space-between;align-items:center;margin:14px 0 8px;color:var(--muted);font-size:14px}.budget-readout output{font-size:24px;font-weight:800;color:var(--purple)}.budget-control input[type=range]{display:block;width:100%;accent-color:var(--purple);cursor:pointer}.budget-control input[type=range]:focus-visible{outline:3px solid #b6a5f0;outline-offset:3px}.budget-hint{margin:12px 0 0;color:var(--muted);font-size:13px;line-height:1.5}.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:15px}.card{border:1px solid #ebe7f3;border-radius:18px;padding:20px;background:#fff;display:flex;flex-direction:column;min-height:220px}.card .emoji{font-size:35px}.card h3{margin:0 0 8px;font-size:18px}.card p{font-size:14px;line-height:1.5;color:var(--muted);margin:0 0 18px}.buy{margin-top:auto;display:inline-block;text-align:center;text-decoration:none;background:#7656d6;color:white;padding:11px 14px;border-radius:12px;font-weight:700}.buy:hover{background:#6040c1}.back{border:0;background:transparent;color:var(--purple);font-weight:700;cursor:pointer;padding:8px 0;margin-bottom:22px;font-size:14px}.note{margin-top:22px;padding:14px 16px;background:#f5f2ff;border-radius:13px;color:#625a78;font-size:13px;line-height:1.5}.footer{display:flex;justify-content:flex-end;gap:12px;margin-top:32px}.footer button{background:transparent;border:0;color:#706b7d;cursor:pointer;padding:8px}
+.tile{border:1px solid #2e2945;background:#1b1728;border-radius:18px;padding:23px 18px;text-align:left;cursor:pointer;transition:.18s;min-height:120px;color:var(--ink)}
+.tile:hover{transform:translateY(-3px);border-color:#b6a5f0;box-shadow:0 12px 25px #7656d64d}.emoji{font-size:29px;display:block;margin-bottom:13px}.tile strong{font-size:16px}.tile small{display:block;color:var(--muted);margin-top:6px}
+.toolbar{display:flex;gap:10px;flex-wrap:wrap;margin:24px 0}.pill{border:1px solid #2e2945;background:#1b1728;border-radius:999px;padding:10px 15px;color:#d9d4ec;cursor:pointer}.pill.active{background:#7656d6;color:white;border-color:#7656d6}.pill:focus-visible,.tile:focus-visible,.back:focus-visible,.buy:focus-visible,.footer button:focus-visible{outline:3px solid #b6a5f0;outline-offset:3px}.grid>div.tile{cursor:default}
+.budget-control{margin:20px 0;padding:20px;background:#1b1728;border-radius:16px}.budget-control>label{display:block}.budget-readout{display:flex;justify-content:space-between;align-items:center;margin:14px 0 8px;color:var(--muted);font-size:14px}.budget-readout output{font-size:24px;font-weight:800;color:var(--purple)}.budget-control input[type=range]{display:block;width:100%;accent-color:var(--purple);cursor:pointer}.budget-control input[type=range]:focus-visible{outline:3px solid #b6a5f0;outline-offset:3px}.budget-hint{margin:12px 0 0;color:var(--muted);font-size:13px;line-height:1.5}.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:15px}.card{border:1px solid #2e2945;border-radius:18px;padding:20px;background:#1b1728;display:flex;flex-direction:column;min-height:220px}.card .emoji{font-size:35px}.card h3{margin:0 0 8px;font-size:18px}.card p{font-size:14px;line-height:1.5;color:var(--muted);margin:0 0 18px}.buy{margin-top:auto;display:inline-block;text-align:center;text-decoration:none;background:#7656d6;color:white;padding:11px 14px;border-radius:12px;font-weight:700}.buy:hover{background:#6040c1}.back{border:0;background:transparent;color:var(--purple);font-weight:700;cursor:pointer;padding:8px 0;margin-bottom:22px;font-size:14px}.note{margin-top:22px;padding:14px 16px;background:#1b1728;border-radius:13px;color:#bdb7d1;font-size:13px;line-height:1.5}.footer{display:flex;justify-content:flex-end;gap:12px;margin-top:32px}.footer button{background:transparent;border:0;color:#a7a2b8;cursor:pointer;padding:8px}
 @media(max-width:520px){body{padding:12px}main{padding:23px;min-height:90vh}header{margin-bottom:30px}.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+#snow{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:0}
+.follow{margin-left:auto;display:flex;flex-direction:column;align-items:flex-end;gap:8px;color:var(--muted);font-size:13px}
+.socials{display:flex;gap:8px}
+.socials a,.socials button{display:grid;place-items:center;width:38px;height:38px;font-size:18px;border:1px solid #2e2945;border-radius:11px;background:#1b1728}
+@media(max-width:520px){header{flex-wrap:wrap}.socials{gap:6px}.socials a,.socials button{width:32px;height:32px;font-size:16px}}
+.socials button{padding:0;cursor:pointer}
+body{padding-top:128px}
+body{padding-bottom:84px;box-sizing:border-box}
+#snowballBtn{position:fixed;right:18px;bottom:calc(18px + env(safe-area-inset-bottom,0px));z-index:5;width:52px;height:52px;padding:0;border:0;border-radius:50%;cursor:pointer;
+background:radial-gradient(circle at 63% 30%,#fff 0 3px,transparent 4px),radial-gradient(circle at 36% 70%,#d7e0f8 0 4px,transparent 5px),radial-gradient(circle at 72% 62%,#c9d4f3 0 3px,transparent 4px),radial-gradient(circle at 36% 32%,#fff 0 26%,#e4ebfc 52%,#a9b8e6 100%);
+box-shadow:0 6px 18px #000a,0 0 18px #c5d0f066;transition:transform .15s}
+#snowballBtn:hover{transform:scale(1.1)}
+#snowballBtn:active{transform:scale(.92)}
+#chat{position:fixed;right:18px;bottom:calc(82px + env(safe-area-inset-bottom,0px));z-index:6;box-sizing:border-box;width:min(340px,calc(100vw - 36px));height:min(430px,70vh);display:flex;flex-direction:column;background:#14111f;border:1px solid #2e2945;border-radius:20px;box-shadow:0 20px 60px #000c;overflow:hidden}
+#chat[hidden]{display:none}
+#chat .top{display:flex;justify-content:space-between;align-items:center;padding:12px 16px;border-bottom:1px solid #2e2945;font-weight:700;color:var(--ink)}
+#chat .top button{border:0;background:none;padding:0 4px;font-size:24px;line-height:1;color:var(--muted);cursor:pointer}
+#msgs{flex:1;overflow-y:auto;display:flex;flex-direction:column;gap:8px;padding:14px}
+.msg{align-self:flex-start;max-width:80%;padding:9px 13px;border-radius:14px;background:#221d33;color:var(--ink);font-size:14px;line-height:1.4;overflow-wrap:anywhere}
+.msg.me{align-self:flex-end;background:#7656d6;color:#fff}
+#chatForm{display:flex;gap:8px;margin:0;padding:10px;border-top:1px solid #2e2945}
+#chatInput{flex:1;min-width:0;padding:10px 12px;border:1px solid #2e2945;border-radius:12px;background:#1b1728;color:var(--ink);font:inherit;font-size:16px}
+#chatForm button{border:0;border-radius:12px;padding:0 16px;background:#7656d6;color:#fff;font-weight:700;cursor:pointer}
+.tile{position:relative;overflow:visible}
+.tile::before{content:"";position:absolute;left:5px;right:5px;top:-7px;height:18px;pointer-events:none;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 20' preserveAspectRatio='none'%3E%3Cpath fill='%23eef2ff' d='M0 12C3 4 14 3 28 5C40 0 62 1 74 5C90 1 108 1 120 5C138 0 162 1 172 6C188 3 198 6 200 12C197 16 190 16 184 12C178 11 176 18 168 18C160 18 162 12 150 12C134 11 128 15 116 13C104 12 102 19 93 18C84 17 85 12 70 12C55 11 50 15 38 13C27 12 25 17 17 16C10 15 13 11 7 12C3 15 1 14 0 12Z'/%3E%3C/svg%3E") center/100% 100% no-repeat;filter:drop-shadow(0 2px 1px #0006)}
 </style>
 </head>
 <body>
+<canvas id="snow" aria-hidden="true"></canvas>
+<button type="button" id="snowballBtn" aria-label="Open Game AI" title="Game AI" aria-expanded="false"></button>
+<div id="chat" role="dialog" aria-label="Game AI" hidden>
+<div class="top">🎮 Game AI<button type="button" id="chatClose" aria-label="Close chat">×</button></div>
+<div id="msgs" aria-live="polite"><div class="msg">Hi! I’m Game AI 🎮 a simple game helper. Ask me about PlayStation, Xbox, PC, Nintendo, or a genre like racing or adventure.</div></div>
+<form id="chatForm"><input id="chatInput" placeholder="Write a message…" aria-label="Message" maxlength="300" autocomplete="off"><button type="submit">Send</button></form>
+</div>
 <main>
-<header><div class="logo">GAMING<span>HUB</span></div><div style="color:#8a8498;font-size:13px">Find your setup</div></header>
+<header>
+<div><div class="logo">GAMING<span>HUB</span></div><div style="color:#8a8498;font-size:13px;margin-top:6px">Find your setup</div></div>
+<div class="follow"><span id="followLabel" aria-live="polite">Follow me on</span>
+<div class="socials">
+<a href="https://www.snapchat.com/add/LuZx_fr" target="_blank" rel="noopener" title="Snapchat" aria-label="Snapchat" style="color:#fffc00;text-decoration:none"><svg fill="currentColor" width="1.25em" height="1em" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.5.2 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2024 Fonticons, Inc. --><path d="M496.926,366.6c-3.373-9.176-9.8-14.086-17.112-18.153-1.376-.806-2.641-1.451-3.72-1.947-2.182-1.128-4.414-2.22-6.634-3.373-22.8-12.09-40.609-27.341-52.959-45.42a102.889,102.889,0,0,1-9.089-16.12c-1.054-3.013-1-4.724-.248-6.287a10.221,10.221,0,0,1,2.914-3.038c3.918-2.591,7.96-5.22,10.7-6.993,4.885-3.162,8.754-5.667,11.246-7.44,9.362-6.547,15.909-13.5,20-21.278a42.371,42.371,0,0,0,2.1-35.191c-6.2-16.318-21.613-26.449-40.287-26.449a55.543,55.543,0,0,0-11.718,1.24c-1.029.224-2.059.459-3.063.72.174-11.16-.074-22.94-1.066-34.534-3.522-40.758-17.794-62.123-32.674-79.16A130.167,130.167,0,0,0,332.1,36.443C309.515,23.547,283.91,17,256,17S202.6,23.547,180,36.443a129.735,129.735,0,0,0-33.281,26.783c-14.88,17.038-29.152,38.44-32.673,79.161-.992,11.594-1.24,23.435-1.079,34.533-1-.26-2.021-.5-3.051-.719a55.461,55.461,0,0,0-11.717-1.24c-18.687,0-34.125,10.131-40.3,26.449a42.423,42.423,0,0,0,2.046,35.228c4.105,7.774,10.652,14.731,20.014,21.278,2.48,1.736,6.361,4.24,11.246,7.44,2.641,1.711,6.5,4.216,10.28,6.72a11.054,11.054,0,0,1,3.3,3.311c.794,1.624.818,3.373-.36,6.6a102.02,102.02,0,0,1-8.94,15.785c-12.077,17.669-29.363,32.648-51.434,44.639C32.355,348.608,20.2,352.75,15.069,366.7c-3.868,10.528-1.339,22.506,8.494,32.6a49.137,49.137,0,0,0,12.4,9.387,134.337,134.337,0,0,0,30.342,12.139,20.024,20.024,0,0,1,6.126,2.741c3.583,3.137,3.075,7.861,7.849,14.78a34.468,34.468,0,0,0,8.977,9.127c10.019,6.919,21.278,7.353,33.207,7.811,10.776.41,22.989.881,36.939,5.481,5.778,1.91,11.78,5.605,18.736,9.92C194.842,480.951,217.707,495,255.973,495s61.292-14.123,78.118-24.428c6.907-4.24,12.872-7.9,18.489-9.758,13.949-4.613,26.163-5.072,36.939-5.481,11.928-.459,23.187-.893,33.206-7.812a34.584,34.584,0,0,0,10.218-11.16c3.434-5.84,3.348-9.919,6.572-12.771a18.971,18.971,0,0,1,5.753-2.629A134.893,134.893,0,0,0,476.02,408.71a48.344,48.344,0,0,0,13.019-10.193l.124-.149C498.389,388.5,500.708,376.867,496.926,366.6Zm-34.013,18.277c-20.745,11.458-34.533,10.23-45.259,17.137-9.114,5.865-3.72,18.513-10.342,23.076-8.134,5.617-32.177-.4-63.239,9.858-25.618,8.469-41.961,32.822-88.038,32.822s-62.036-24.3-88.076-32.884c-31-10.255-55.092-4.241-63.239-9.858-6.609-4.563-1.24-17.211-10.341-23.076-10.739-6.907-24.527-5.679-45.26-17.075-13.206-7.291-5.716-11.8-1.314-13.937,75.143-36.381,87.133-92.552,87.666-96.719.645-5.046,1.364-9.014-4.191-14.148-5.369-4.96-29.189-19.7-35.8-24.316-10.937-7.638-15.748-15.264-12.2-24.638,2.48-6.485,8.531-8.928,14.879-8.928a27.643,27.643,0,0,1,5.965.67c12,2.6,23.659,8.617,30.392,10.242a10.749,10.749,0,0,0,2.48.335c3.6,0,4.86-1.811,4.612-5.927-.768-13.132-2.628-38.725-.558-62.644,2.84-32.909,13.442-49.215,26.04-63.636,6.051-6.932,34.484-36.976,88.857-36.976s82.88,29.92,88.931,36.827c12.611,14.421,23.225,30.727,26.04,63.636,2.071,23.919.285,49.525-.558,62.644-.285,4.327,1.017,5.927,4.613,5.927a10.648,10.648,0,0,0,2.48-.335c6.745-1.624,18.4-7.638,30.4-10.242a27.641,27.641,0,0,1,5.964-.67c6.386,0,12.4,2.48,14.88,8.928,3.546,9.374-1.24,17-12.189,24.639-6.609,4.612-30.429,19.343-35.8,24.315-5.568,5.134-4.836,9.1-4.191,14.149.533,4.228,12.511,60.4,87.666,96.718C468.629,373.011,476.119,377.524,462.913,384.877Z"/></svg></a>
+<a href="https://x.com/luzxw08" target="_blank" rel="noopener" title="X (Twitter)" aria-label="X (Twitter)" style="color:#fff;text-decoration:none"><svg fill="currentColor" width="1.25em" height="1em" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.5.2 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2024 Fonticons, Inc. --><path d="M389.2 48h70.6L305.6 224.2 487 464H345L233.7 318.6 106.5 464H35.8L200.7 275.5 26.8 48H172.4L272.9 180.9 389.2 48zM364.4 421.8h39.1L151.1 88h-42L364.4 421.8z"/></svg></a>
+<a href="https://www.twitch.tv/luzx999" target="_blank" rel="noopener" title="Twitch" aria-label="Twitch" style="color:#a970ff;text-decoration:none"><svg fill="currentColor" width="1.25em" height="1em" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.5.2 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2024 Fonticons, Inc. --><path d="M391.17,103.47H352.54v109.7h38.63ZM285,103H246.37V212.75H285ZM120.83,0,24.31,91.42V420.58H140.14V512l96.53-91.42h77.25L487.69,256V0ZM449.07,237.75l-77.22,73.12H294.61l-67.6,64v-64H140.14V36.58H449.07Z"/></svg></a>
+<a href="https://www.roblox.com/users/profile?username=Leppis112" target="_blank" rel="noopener" title="Roblox" aria-label="Roblox"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABwAAAAcCAIAAAD9b0jDAAAD90lEQVR42p2Wz09cVRTHP+fe92MYoEACsaFmCBJgSqUtUJq0RtOFC93orhsXGuPaf8Doxhj/B1esjQt3bnRhTNukUCwW+VWpgrVqaCy0BWbee/deF3OZNw8wbXx5mUxezv2ec7/n+z33yvT7zmRGRIFw8Ag4/sfjnLM60MpkRkS3IgLG4UBrtELk+UFFRJvMBCLqSDraIpKMf3bQmjgkClEK5/z7LGAVHKpRKx494cOrvDbB9Z+4tcrP6zx4SD0l0MQRYYAIzmL/E12CQx+so1zi0jiD/Qz2884b7O6zssHcMnMrrG6wtY0xRCFxSKD9kkPly9S7+Qcl1BIG+/nqc7TGWpSgWuh5uM3iPW4u8eMq63+w8xQgDolDlMJYHxYU6aCecG6YMMBYX0iTSqXo7ebKJFcmATb/4vZdZpdYuMvm3+zt0ln2XQ2OEMLFsUa/8kxNATjnqdSKykkqJ3nrVZKUX+4zu8QXX1NLUEKh9Zmhu4PzIwCtonAtCbRCK0+lsRhLFDI2yJuXSVIQHC2gSqilDL3IqT4cKCnQ4hzGYG2eQB0kyAzW8u0s2089YzmoKJKUyVFEsKZAyV4NEbRGHeeFRjPnV9DKkxa07jFQB4SKZ1Vgv857n9JZ5tI4U1VGKpTjAstKsV/nzjpx5BkPmhtMM/p6GB/yyQFnEcXaJov3EPjhNoHmzCAzn9DehnOeFhFWNniwRSn25KhWMVUH6Dnh45r9mV8ly+jqoLcLEU505IjNmLllakmuaNVa6fQYgD3QcCPo2gJh4LlIM145e0zM7BJhkPfQb99aShEXTvsEjRJE2K2xs4tzPNwhDAg0U9XDMY8es7JBHBVBRUhS+vuoDuQLGr/lmJmPWfudW8vcWOTxLiOVXMXWoYU762w9orM9Lz9otKWeMD5EW4y1BbOL0N7GxAgTI3zwNns12uKmOryAbi6R2YLUgkaIsUxWsRbrUEfGa9P75VJRoRrnmF8lCnG2CNpw5+vTKIXCDxsRL6xD3m/+tw4l3N9i/T6lsDBelQCOKOSb6yz9SpJ68zUQG+5u9X6+Awtwey13Z16pAxFqCZ/NUC5ReYFzw0yPcX6Yykk/O/x8sr5qDy2e0KNnZO6onk6s5bc/Wd3ky+/o6mDoFBOjXBzj5Zfo7UYflOOpV6QZC3cLYjpm8rdSmRnqKUmK1vR1MzrAhSoXTlMdoL3NB69tcvWjguyPmfyNbRrn0cuxd+STPa4t8P08cUh/L2eGmBrl8llu3GGvRk+nX9JaqT10oB536vrXWpKUeooxdHcSBdSSo8PQBc5ZEf2si0e+wSikFIGQGfaTwiw/CLZKB9o58/zXHNc4RQwCWo5ee4wO9L9l9rXTmFVwVQAAAABJRU5ErkJggg==" alt="" style="width:1em;height:1em;border-radius:4px"></a>
+<button type="button" id="discordCopy" title="Copy Discord name: luzx0989" aria-label="Copy Discord name luzx0989" style="color:#5865f2"><svg fill="currentColor" width="1.25em" height="1em" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 512"><!--! Font Awesome Free 6.5.2 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2024 Fonticons, Inc. --><path d="M524.531,69.836a1.5,1.5,0,0,0-.764-.7A485.065,485.065,0,0,0,404.081,32.03a1.816,1.816,0,0,0-1.923.91,337.461,337.461,0,0,0-14.9,30.6,447.848,447.848,0,0,0-134.426,0,309.541,309.541,0,0,0-15.135-30.6,1.89,1.89,0,0,0-1.924-.91A483.689,483.689,0,0,0,116.085,69.137a1.712,1.712,0,0,0-.788.676C39.068,183.651,18.186,294.69,28.43,404.354a2.016,2.016,0,0,0,.765,1.375A487.666,487.666,0,0,0,176.02,479.918a1.9,1.9,0,0,0,2.063-.676A348.2,348.2,0,0,0,208.12,430.4a1.86,1.86,0,0,0-1.019-2.588,321.173,321.173,0,0,1-45.868-21.853,1.885,1.885,0,0,1-.185-3.126c3.082-2.309,6.166-4.711,9.109-7.137a1.819,1.819,0,0,1,1.9-.256c96.229,43.917,200.41,43.917,295.5,0a1.812,1.812,0,0,1,1.924.233c2.944,2.426,6.027,4.851,9.132,7.16a1.884,1.884,0,0,1-.162,3.126,301.407,301.407,0,0,1-45.89,21.83,1.875,1.875,0,0,0-1,2.611,391.055,391.055,0,0,0,30.014,48.815,1.864,1.864,0,0,0,2.063.7A486.048,486.048,0,0,0,610.7,405.729a1.882,1.882,0,0,0,.765-1.352C623.729,277.594,590.933,167.465,524.531,69.836ZM222.491,337.58c-28.972,0-52.844-26.587-52.844-59.239S193.056,219.1,222.491,219.1c29.665,0,53.306,26.82,52.843,59.239C275.334,310.993,251.924,337.58,222.491,337.58Zm195.38,0c-28.971,0-52.843-26.587-52.843-59.239S388.437,219.1,417.871,219.1c29.667,0,53.307,26.82,52.844,59.239C470.715,310.993,447.538,337.58,417.871,337.58Z"/></svg></button>
+</div>
+</div>
+</header>
 <section id="home">
 <h1>What are you playing on?</h1><p class="sub">Choose your platform or browse gaming accessories.</p>
 <div class="grid">
@@ -230,6 +273,411 @@ function showPcResults(type,purpose){
  const name='PlayStation';
  show(name,'Explore official console information.',`<div class="cards">${card('🎮',name+' consoles','See models and details on the official website.',p==='playstation'?'https://www.playstation.com/fi-fi/':'https://www.nintendo.com/')}</div>`);
 }));
+</script>
+<script>
+// Lumisade
+(()=>{
+  const c=document.getElementById('snow'),g=c.getContext('2d');
+  const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const count=Math.min(220,Math.max(90,Math.round(innerWidth*innerHeight/6000)));
+  const flakes=Array.from({length:count},()=>({x:Math.random(),y:Math.random(),r:Math.random()*2.3+.8,p:Math.random()*6.3}));
+  let w,h,last=0;
+  function draw(){
+    g.clearRect(0,0,w,h);
+    g.fillStyle='#fff';
+    for(const f of flakes){
+      g.globalAlpha=.35+f.r/6;
+      g.beginPath();
+      g.arc(f.x*w,f.y*h,f.r,0,Math.PI*2);
+      g.fill();
+    }
+  }
+  function size(){
+    const d=devicePixelRatio||1;
+    w=c.clientWidth;h=c.clientHeight;
+    c.width=w*d;c.height=h*d;
+    g.setTransform(d,0,0,d,0,0);
+    draw();
+  }
+  function tick(now){
+    const dt=Math.min(now-last,50)/1000;
+    last=now;
+    for(const f of flakes){
+      f.y+=(15+f.r*18)*dt/h;
+      f.x+=Math.sin(now/1500+f.p)*14*dt/w;
+      if(f.y>1){f.y=-.01;f.x=Math.random();}
+    }
+    draw();
+    requestAnimationFrame(tick);
+  }
+  addEventListener('resize',size);
+  size();
+  if(!still)requestAnimationFrame(tick);
+})();
+</script>
+<script>
+// Discord-logo kopioi käyttäjänimen
+document.getElementById('discordCopy').addEventListener('click',()=>{
+  const label=document.getElementById('followLabel'),name='luzx0989';
+  const show=text=>{
+    label.textContent=text;
+    clearTimeout(label.timer);
+    label.timer=setTimeout(()=>label.textContent='Follow me on',4000);
+  };
+  (navigator.clipboard?navigator.clipboard.writeText(name):Promise.reject())
+    .then(()=>show('Copied: '+name),()=>show('Discord: '+name));
+});
+</script>
+<script>
+// Lumileikki ikkunan yläreunassa: lumipallot, lumiukot, hirviö ja aura
+(()=>{
+  const card=document.querySelector('main');
+  const c=document.createElement('canvas'),g=c.getContext('2d');
+  const AIR=120,H=AIR+14,STEP=4,MAX=14,RADIUS=28;
+  c.setAttribute('aria-label','Snow play area');
+  c.style.cssText=`position:absolute;left:-1px;top:-${AIR+1}px;width:calc(100% + 2px);height:${H}px;cursor:crosshair;touch-action:none`;
+  card.appendChild(c);
+  let w=0,snow=[],men=[],falling=[],bits=[],held=null,monster=null,plow=null;
+  let last=performance.now(),acc=0,nextPlow=last+60000;
+
+  const rnd=(a,b)=>a+Math.random()*(b-a);
+  const bend=x=>{const d=Math.min(RADIUS,Math.max(0,RADIUS-x,x-(w-RADIUS)));return RADIUS-Math.sqrt(RADIUS*RADIUS-d*d);};
+  const limit=x=>MAX*(.75+.25*Math.sin(x/37)*Math.sin(x/13+1))*Math.min(1,Math.max(0,(Math.min(x,w-x)-6)/RADIUS));
+  const col=x=>Math.max(0,Math.min(snow.length-1,Math.round(x/STEP)));
+  let kid=null,nextKid=performance.now()+12000+Math.random()*6000;
+  const ground=x=>AIR+bend(Math.max(0,Math.min(w,x)))-(snow[col(x)]||0);
+
+  // pallojen säteet alimmasta ylimpään; lisää palloja = isompi ukko
+  const radii=n=>{if(n<2)return[9];const r=Math.min(26,10+2.6*n);return n<3?[r,r*.72]:[r,r*.72,r*.52];};
+  const balls=m=>{let y=ground(m.x)+2;return radii(m.n).map(r=>{const b={x:m.x,y:y-r,r};y-=r*1.75;return b;});};
+
+  function burst(x,y,n){for(let i=0;i<n;i++)bits.push({x,y,vx:rnd(-90,90),vy:rnd(-160,30),r:rnd(1.5,4),t:1});}
+  function smash(m){balls(m).forEach(b=>burst(b.x,b.y,18));men=men.filter(o=>o!==m);}
+  // ottaa lumipallon verran lunta kohdasta x
+  function dig(x){
+    const i=col(x);let have=0;
+    for(let k=-5;k<=5;k++)have+=snow[i+k]||0;
+    if(have<15)return false;
+    for(let k=-5;k<=5;k++)if(snow[i+k]!==undefined)snow[i+k]=Math.max(0,snow[i+k]-7*Math.cos(k*Math.PI/12));
+    return true;
+  }
+
+  // hiiri ja kosketus
+  const pos=e=>{const b=c.getBoundingClientRect();return{x:Math.max(12,Math.min(w-12,e.clientX-b.left)),y:Math.max(10,Math.min(AIR,e.clientY-b.top))};};
+  c.addEventListener('pointerdown',e=>{
+    const p=pos(e),m=men.find(m=>balls(m).some(b=>Math.hypot(p.x-b.x,p.y-b.y)<b.r+4));
+    if(m&&m.n>1)return smash(m);            // lumiukon napautus rikkoo sen
+    if(m)men=men.filter(o=>o!==m);          // yksittäisen pallon voi nostaa
+    else if(![0,-45,45,-90,90].some(o=>dig(p.x+o)))return;
+    held=p;c.setPointerCapture(e.pointerId);
+  });
+  c.addEventListener('pointermove',e=>{if(held)held=pos(e);});
+  const drop=()=>{if(held){falling.push({x:held.x,y:held.y,vy:0});held=null;}};
+  c.addEventListener('pointerup',drop);
+  c.addEventListener('pointercancel',drop);
+
+  function update(now,dt){
+    acc+=dt*snow.length/12;
+    for(;acc>=1;acc--){
+      const i=Math.random()*snow.length|0;
+      for(let k=-3;k<=3;k++){const j=i+k;if(j>=0&&j<snow.length)snow[j]=Math.min(limit(j*STEP),snow[j]+.6*Math.cos(k*Math.PI/8));}
+    }
+    falling=falling.filter(f=>{
+      f.vy+=600*dt;f.y+=f.vy*dt;
+      const m=men.find(m=>Math.abs(m.x-f.x)<radii(m.n)[0]+8);
+      const top=m?Math.min(...balls(m).map(b=>b.y-b.r)):ground(f.x);
+      if(f.y+9<top)return true;
+      if(m){m.n++;m.doom=now+rnd(13000,22000);burst(m.x,top,6);}
+      else men.push({x:f.x,n:1,doom:0});
+      return false;
+    });
+    // välillä lapsi käy tekemässä lumiukon
+    if(!kid&&!monster&&now>nextKid){
+      const dir=Math.random()<.5?1:-1;
+      kid={dir,x:dir>0?-20:w+20,spot:rnd(w*.25,w*.75),t:0,state:'walk',man:null};
+    }
+    if(kid){
+      kid.t+=dt;
+      const go=away=>{kid.state='leave';kid.dir=away;if(kid.man&&kid.man.doom===Infinity)kid.man.doom=now+rnd(13000,22000);};
+      if(kid.state==='leave'){
+        kid.x+=kid.dir*90*dt;
+        if(kid.x<-30||kid.x>w+30){kid=null;nextKid=now+rnd(45000,75000);}
+      }else if(monster)go(kid.x<monster.x?-1:1);          // karkuun mörköä
+      else if(kid.state==='walk'){
+        kid.x+=kid.dir*70*dt;
+        if((kid.spot-kid.x)*kid.dir<=0){kid.man={x:kid.spot+kid.dir*34,n:1,doom:Infinity};men.push(kid.man);kid.state='build';kid.t=0;}
+      }else if(!men.includes(kid.man))go(-kid.dir);
+      else if(kid.state==='build'){
+        if(kid.t>1.5){
+          kid.t=0;
+          if(kid.man.n<3){kid.man.n++;burst(kid.man.x,ground(kid.man.x)-20,8);}
+          else kid.state='cheer';
+        }
+      }else if(kid.t>1.6)go(-kid.dir);
+    }
+    // lumihirviö tulee, jos lumiukko on seissyt liian kauan
+    if(!monster){
+      const m=men.find(m=>m.n>1&&now>m.doom);
+      if(m){const left=m.x<w/2;monster={x:left?-35:w+35,dir:left?1:-1,target:m,t:0,state:'walk'};}
+    }
+    const mo=monster;
+    if(mo){
+      mo.t+=dt;
+      if(mo.state==='walk'){
+        mo.x+=mo.dir*130*dt;
+        if(!men.includes(mo.target)){mo.state='leave';mo.dir*=-1;}
+        else if(Math.abs(mo.x-mo.target.x)<radii(mo.target.n)[0]+28){mo.state='smash';mo.t=0;}
+      }else if(mo.state==='smash'){
+        if(mo.t>.8){if(men.includes(mo.target))smash(mo.target);mo.state='leave';mo.dir*=-1;}
+      }else{
+        mo.x+=mo.dir*165*dt;
+        if(mo.x<-40||mo.x>w+40)monster=null;
+      }
+    }
+    // aura tulee, kun lunta on liikaa, ja muutenkin välillä
+    const full=snow.filter((v,i)=>v>=limit(i*STEP)*.9).length>snow.length*.75;
+    if(!plow&&(full||now>nextPlow))plow={x:-50};
+    if(plow){
+      plow.x+=130*dt;
+      for(let i=0;i<snow.length;i++)if(i*STEP<plow.x+28&&i*STEP>plow.x-20)snow[i]=Math.min(snow[i],1);
+      men=men.filter(m=>m.n>1||Math.abs(m.x-plow.x-28)>8);
+      if(Math.random()<.5)burst(plow.x+34,ground(plow.x+34)-4,1);
+      if(plow.x>w+60){plow=null;nextPlow=now+rnd(45000,80000);}
+    }
+    bits=bits.filter(b=>{b.vy+=420*dt;b.x+=b.vx*dt;b.y+=b.vy*dt;b.t-=dt*1.1;return b.t>0;});
+  }
+
+  const circle=(x,y,r,fill)=>{g.beginPath();g.arc(x,y,r,0,7);g.fillStyle=fill;g.fill();};
+  const tri=(x1,y1,x2,y2,x3,y3,fill)=>{g.beginPath();g.moveTo(x1,y1);g.lineTo(x2,y2);g.lineTo(x3,y3);g.fillStyle=fill;g.fill();};
+  function ball(x,y,r){
+    const s=g.createRadialGradient(x-r/3,y-r/3,r/5,x,y,r);
+    s.addColorStop(0,'#fff');s.addColorStop(1,'#bac7ec');circle(x,y,r,s);
+  }
+  function drawPile(){
+    g.beginPath();
+    snow.forEach((v,i)=>{const x=Math.min(i*STEP,w);g.lineTo(x,AIR+bend(x)-v);});
+    for(let i=snow.length-1;i>=0;i--){const x=Math.min(i*STEP,w);g.lineTo(x,AIR+bend(x)+(snow[i]>.2?1:0));}
+    const s=g.createLinearGradient(0,AIR-MAX,0,AIR+4);s.addColorStop(0,'#fff');s.addColorStop(1,'#c5d0f0');
+    g.fillStyle=s;g.fill();
+  }
+  function drawMan(m){
+    const bs=balls(m);bs.forEach(b=>ball(b.x,b.y,b.r));
+    if(m.n<2)return;
+    const {x,y,r}=bs[bs.length-1],body=bs[bs.length-2];
+    g.fillStyle='#e5484d';g.fillRect(x-r*.85,y+r*.65,r*1.7,r*.36);g.fillRect(x-r*.75,y+r*.65,r*.36,r*1.15); // huivi
+    circle(x-r*.35,y-r*.25,r*.13,'#222');circle(x+r*.3,y-r*.25,r*.13,'#222');                              // silmät
+    tri(x,y-r*.08,x+r*1.2,y+r*.18,x,y+r*.28,'#ff8a1f');                                                    // porkkana
+    [-.2,.25].forEach(o=>circle(x,body.y+body.r*o,r*.11,'#333'));                                          // napit
+  }
+  function drawMonster(m){
+    const hit=m.state==='smash',s=Math.sin(m.t*10)*3;
+    const x=m.x,y=ground(x)-22-(hit?Math.sin(Math.min(1,m.t/.8)*Math.PI)*42:Math.abs(s));
+    g.lineCap='round';g.strokeStyle='#5f86bd';g.lineWidth=9;
+    [-1,1].forEach(k=>{
+      g.beginPath();g.moveTo(x+k*17,y);g.lineTo(x+k*32,y+(hit?-28:8+k*s));g.stroke();
+      g.beginPath();g.moveTo(x+k*9,y+14);g.lineTo(x+k*11,y+20+k*s);g.stroke();
+      tri(x+k*6,y-19,x+k*20,y-35,x+k*19,y-10,'#e8ddc0');
+    });
+    circle(x,y,22,'#7ea6dc');
+    [-8,8].forEach(o=>{circle(x+o,y-7,5,'#fff');circle(x+o+m.dir*1.5,y-7,2.4,'#e5262b');});
+    g.fillStyle='#1d2540';g.fillRect(x-11,y+3,22,hit?13:9);
+    for(let i=0;i<4;i++)tri(x-11+i*5.5,y+3,x-8.25+i*5.5,y+9,x-5.5+i*5.5,y+3,'#fff');
+  }
+  function drawKid(k){
+    const walk=k.state==='walk'||k.state==='leave',cheer=k.state==='cheer',build=k.state==='build';
+    const s=walk?Math.sin(k.t*10)*4:0,x=k.x,y=ground(x)-(cheer?Math.abs(Math.sin(k.t*7))*8:0);
+    const line=(color,width,a,b,cx,cy)=>{g.strokeStyle=color;g.lineWidth=width;g.lineCap='round';g.beginPath();g.moveTo(a,b);g.lineTo(cx,cy);g.stroke();};
+    line('#4a6fb5',4,x-3,y-10,x-3+s,y);line('#4a6fb5',4,x+3,y-10,x+3-s,y);   // jalat
+    line('#3fae5a',12,x,y-20,x,y-14);                                          // takki
+    if(cheer){line('#3fae5a',4,x-4,y-21,x-12,y-33);line('#3fae5a',4,x+4,y-21,x+12,y-33);}
+    else line('#2f8a47',4,x,y-20,build?x+k.dir*14:x-s*1.2,build?y-16+Math.sin(k.t*9)*3:y-12);
+    circle(x,y-30,6.5,'#f1c7a5');circle(x+k.dir*2.6,y-30,1.1,'#222');          // pää ja silmä
+    g.fillStyle='#e5484d';g.beginPath();g.arc(x,y-32,7,Math.PI,0);g.fill();   // pipo
+    circle(x,y-40,2.6,'#fff');
+  }
+  function drawPlow(p){
+    const y=ground(p.x)-1,x=p.x;
+    g.fillStyle='#ffb020';g.fillRect(x-30,y-19,42,12);g.fillRect(x-24,y-33,22,15);
+    g.fillStyle='#bfe3ff';g.fillRect(x-19,y-30,14,9);
+    g.fillStyle='#9aa4b8';g.fillRect(x+12,y-14,10,4);
+    [-19,2].forEach(o=>{circle(x+o,y-6,7,'#222');circle(x+o,y-6,2.5,'#999');});
+    g.strokeStyle='#cfd5e2';g.lineWidth=5;g.lineCap='round';
+    g.beginPath();g.moveTo(x+20,y-23);g.quadraticCurveTo(x+31,y-12,x+23,y);g.stroke();
+    circle(x+34,y-5,8,'#eef2ff');
+    circle(x-13,y-36,3,performance.now()%400<200?'#ff3b30':'#ffd60a');
+  }
+  function frame(now){
+    const dt=Math.max(0,Math.min(now-last,50))/1000;last=now;
+    update(now,dt);
+    g.clearRect(0,0,w,H);
+    drawPile();
+    men.forEach(drawMan);
+    if(kid)drawKid(kid);
+    if(plow)drawPlow(plow);
+    if(monster)drawMonster(monster);
+    falling.concat(held||[]).forEach(f=>ball(f.x,f.y,9));
+    bits.forEach(b=>{g.globalAlpha=Math.min(1,b.t);circle(b.x,b.y,b.r,'#fff');g.globalAlpha=1;});
+    requestAnimationFrame(frame);
+  }
+  function size(){
+    const d=devicePixelRatio||1;w=c.clientWidth;
+    snow=Array.from({length:Math.ceil(w/STEP)+1},(_,i)=>Math.min(snow[i]??limit(i*STEP)*.5,limit(i*STEP)));
+    men.forEach(m=>m.x=Math.min(m.x,w-12));
+    c.width=w*d;c.height=H*d;g.setTransform(d,0,0,d,0,0);
+  }
+  addEventListener('resize',size);
+  size();
+  requestAnimationFrame(frame);
+})();
+</script>
+<script>
+// Taivas: tähdenlennot ja harvoin joulupukki porojen kanssa
+(()=>{
+  if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+  const c=document.createElement('canvas'),g=c.getContext('2d');
+  c.setAttribute('aria-hidden','true');
+  c.style.cssText='position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:0';
+  document.body.prepend(c);
+  const rnd=(a,b)=>a+Math.random()*(b-a);
+  let w,h,stars=[],sparks=[],santa=null,last=performance.now();
+  let nextStar=last+rnd(2000,5000);
+  let nextSanta=last+rnd(40000,55000);          // ensimmäinen pukki
+  function size(){const d=devicePixelRatio||1;w=c.clientWidth;h=c.clientHeight;c.width=w*d;c.height=h*d;g.setTransform(d,0,0,d,0,0);}
+  const dot=(x,y,r,f)=>{g.beginPath();g.arc(x,y,r,0,7);g.fillStyle=f;g.fill();};
+  const line=(color,width,pts)=>{g.strokeStyle=color;g.lineWidth=width;g.lineCap='round';g.beginPath();pts.forEach(([x,y],i)=>i?g.lineTo(x,y):g.moveTo(x,y));g.stroke();};
+  const shape=(color,pts)=>{g.fillStyle=color;g.beginPath();pts.forEach(([x,y],i)=>i?g.lineTo(x,y):g.moveTo(x,y));g.fill();};
+
+  function deer(x,y,t){
+    const s=Math.sin(t*9+x)*7;
+    [[-10,s],[-6,-s],[8,-s],[12,s]].forEach(([o,a])=>line('#8a5a36',3,[[x+o,y+4],[x+o+a,y+18]]));
+    g.fillStyle='#a5724a';g.beginPath();g.ellipse(x,y,16,8,0,0,7);g.fill();
+    line('#a5724a',6,[[x+11,y-3],[x+18,y-13]]);
+    g.beginPath();g.ellipse(x+21,y-14,7,4.5,.3,0,7);g.fill();
+    line('#e3c79a',1.8,[[x+19,y-18],[x+15,y-29]]);
+    line('#e3c79a',1.8,[[x+17,y-23],[x+22,y-28]]);
+    line('#e3c79a',1.8,[[x+22,y-18],[x+25,y-27],[x+30,y-30]]);
+    dot(x+23,y-15,1.3,'#111');dot(x-16,y-3,3,'#f3e6d3');
+  }
+  function sleigh(){
+    dot(-21,-12,11,'#8b6a3e');                                   // lahjasäkki
+    dot(2,-11,10,'#d5182f');                                     // takki
+    dot(5,-24,6,'#f1c7a5');dot(7,-19,5.5,'#fff');dot(7,-25,1.1,'#222'); // kasvot ja parta
+    shape('#d5182f',[[-1,-28],[11,-29],[-6,-40]]);              // hattu
+    line('#fff',3,[[-1,-28],[11,-29]]);dot(-6,-40,2.8,'#fff');
+    g.fillStyle='#b3122b';g.beginPath();g.moveTo(-36,-15);g.quadraticCurveTo(-30,8,-8,8);g.lineTo(20,8);
+    g.quadraticCurveTo(34,5,32,-12);g.quadraticCurveTo(26,-2,16,-6);g.lineTo(-24,-6);g.fill();
+    line('#d5182f',4,[[5,-13],[17,-10]]);                       // käsi
+    g.strokeStyle='#f2c14e';g.lineWidth=2.5;g.beginPath();g.moveTo(-34,15);g.lineTo(24,15);g.quadraticCurveTo(43,13,36,1);g.stroke();
+    line('#f2c14e',2,[[-18,8],[-18,15]]);line('#f2c14e',2,[[14,8],[14,15]]);
+  }
+  function drawSanta(p){
+    const k=w<520?.65:1;
+    g.save();g.translate(p.x,p.y+Math.sin(p.t*2.2)*7);g.scale(p.dir*k,k);
+    g.strokeStyle='#d9a441';g.lineWidth=1.2;g.beginPath();g.moveTo(17,-10);g.quadraticCurveTo(90,6,176,-8);g.stroke(); // ohjakset
+    [62,112,162].forEach((x,i)=>deer(x,Math.sin(p.t*5+i*1.6)*3,p.t));
+    sleigh();
+    g.restore();
+  }
+  function frame(now){
+    const dt=Math.max(0,Math.min(now-last,50))/1000;last=now;
+    g.clearRect(0,0,w,h);
+    if(now>nextStar){
+      const dir=Math.random()<.5?1:-1,v=rnd(550,850);
+      stars.push({x:rnd(w*.1,w*.9),y:rnd(0,h*.3),vx:dir*v,vy:v*rnd(.25,.55),life:1});
+      nextStar=now+rnd(5000,15000);
+    }
+    stars=stars.filter(s=>{
+      s.x+=s.vx*dt;s.y+=s.vy*dt;s.life-=dt*1.1;
+      if(s.life<=0)return false;
+      const tx=s.x-s.vx*.15,ty=s.y-s.vy*.15,f=g.createLinearGradient(s.x,s.y,tx,ty);
+      f.addColorStop(0,`rgba(255,255,255,${s.life})`);f.addColorStop(1,'rgba(255,255,255,0)');
+      line(f,2.2,[[s.x,s.y],[tx,ty]]);
+      return true;
+    });
+    if(!santa&&now>nextSanta){const dir=Math.random()<.5?1:-1;santa={dir,x:dir>0?-200:w+200,y:rnd(52,80),t:0};}
+    if(santa){
+      santa.t+=dt;santa.x+=santa.dir*120*dt;
+      if(Math.random()<.5)sparks.push({x:santa.x-santa.dir*30+rnd(-8,8),y:santa.y+rnd(0,16),life:1});
+      drawSanta(santa);
+      if(santa.dir>0?santa.x>w+60:santa.x<-60){santa=null;nextSanta=now+rnd(180000,360000);} // 3–6 min
+    }
+    sparks=sparks.filter(p=>{p.life-=dt*1.1;p.y+=12*dt;if(p.life<=0)return false;dot(p.x,p.y,1.6,`rgba(255,214,90,${p.life})`);return true;});
+    requestAnimationFrame(frame);
+  }
+  addEventListener('resize',size);
+  size();
+  requestAnimationFrame(frame);
+})();
+</script>
+<script>
+// Lumipallo avaa chatin
+(()=>{
+  const chat=document.getElementById('chat'),btn=document.getElementById('snowballBtn');
+  const msgs=document.getElementById('msgs'),input=document.getElementById('chatInput');
+  // Game AI: vastaa avainsanojen perusteella (ei oikea tekoäly)
+  const replies=[
+    [/lumi|snow/,'Tap the snow on top of the window and build a snowman ⛄ Watch out for the monster!'],
+    [/playstation|ps5|ps4|pleikka/,'PlayStation is great for big adventures. Try Astro Bot or Marvel’s Spider-Man 2.'],
+    [/xbox|boksi/,'Xbox is handy with Game Pass: lots of games for one subscription. Try Forza Horizon 5.'],
+    [/\bpc\b|computer|tietokone|pelikone/,'PC is the most flexible choice. Use the PC budget tool on this page to plan your build.'],
+    [/nintendo|switch/,'Nintendo is perfect for playing together: Mario Kart World and Zelda: Tears of the Kingdom.'],
+    [/racing|\bcar|ajopel|auto/,'Racing: Forza Horizon 5, Mario Kart World or Gran Turismo 7 🏎️'],
+    [/shoot|fps|räiski|ammu/,'Shooters: Fortnite, Valorant or Apex Legends.'],
+    [/adventure|story|seikkail|tarina/,'Adventure: Zelda: Tears of the Kingdom, Astro Bot or Spider-Man 2.'],
+    [/build|creat|rakenn|minecraft|roblox/,'Building: Minecraft, Roblox or Terraria 🧱'],
+    [/sport|futis|jalkap|lätk|hockey|football/,'Sports: EA Sports FC, EA Sports NHL or Rocket League ⚽'],
+    [/friend|kaver|co-?op|multi|yhdess/,'With friends: It Takes Two, Rocket League or Fortnite.'],
+    [/\b(hi|hello|hey|moi|hei|terve)\b/,'Hi! What kind of games do you like?'],
+    [/game|peli|suositt|recommend/,'Tell me a genre: racing, shooter, adventure, building, sports or co-op.']
+  ];
+  const answer=t=>(replies.find(([re])=>re.test(t))||[0,'I’m a simple helper 🤖 Try asking about PlayStation, Xbox, PC, Nintendo, racing, adventure or sports.'])[1];
+  const say=text=>{
+    const m=document.createElement('div');
+    m.className='msg';m.textContent=text;
+    msgs.append(m);msgs.scrollTop=msgs.scrollHeight;
+  };
+  const toggle=open=>{
+    chat.hidden=!open;btn.setAttribute('aria-expanded',open);
+    if(open&&matchMedia('(pointer:fine)').matches)input.focus();
+  };
+  btn.addEventListener('click',()=>toggle(chat.hidden));
+  document.getElementById('chatClose').addEventListener('click',()=>toggle(false));
+  addEventListener('keydown',e=>{if(e.key==='Escape')toggle(false);});
+  document.getElementById('chatForm').addEventListener('submit',e=>{
+    e.preventDefault();
+    const text=input.value.trim();
+    if(!text)return;
+    const m=document.createElement('div');
+    m.className='msg me';m.textContent=text;
+    msgs.append(m);input.value='';msgs.scrollTop=msgs.scrollHeight;
+    setTimeout(()=>say(answer(text.toLowerCase())),450);
+  });
+})();
+</script>
+<script>
+// Lumi valahtaa välillä laatikoiden päältä alas
+(()=>{
+  if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+  const rnd=(a,b)=>a+Math.random()*(b-a);
+  function slide(){
+    const tiles=[...document.querySelectorAll('.tile')].filter(t=>t.offsetParent);
+    if(tiles.length&&!document.hidden){
+      const t=tiles[Math.random()*tiles.length|0],x=rnd(18,82),h=t.offsetHeight;
+      for(let i=0;i<18;i++){
+        const f=document.createElement('snow-bit'),r=rnd(3,8);
+        f.style.cssText=`position:absolute;top:3px;left:calc(${x}% + ${rnd(-14,14)}px);width:${r}px;height:${r*rnd(1,1.6)}px;border-radius:50%;background:#eef2ff;pointer-events:none;opacity:0`;
+        t.appendChild(f);
+        f.animate([
+          {transform:'translate(0,0)',opacity:1},
+          {transform:`translate(${rnd(-3,3)}px,${h*.45}px)`,opacity:.9,offset:.6},
+          {transform:`translate(${rnd(-8,8)}px,${h*rnd(.8,1.05)}px)`,opacity:0}
+        ],{duration:rnd(1100,1900),delay:i*rnd(25,60),easing:'ease-in'}).onfinish=()=>f.remove();
+      }
+    }
+    setTimeout(slide,rnd(2500,6000));
+  }
+  setTimeout(slide,1500);
+})();
 </script>
 </body></html>
 
